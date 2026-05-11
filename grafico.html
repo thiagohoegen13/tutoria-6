@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Corrida dos Algoritmos – Comparativo</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=IBM+Plex+Sans:wght@300;500;700&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:       #0d0f14;
+    --surface:  #161a24;
+    --border:   #242836;
+    --bubble:   #f97316;
+    --select:   #38bdf8;
+    --insert:   #a78bfa;
+    --text:     #e2e8f0;
+    --muted:    #64748b;
+    --accent:   #f97316;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    min-height: 100vh;
+    padding: 2rem;
+  }
+
+  header {
+    display: flex;
+    flex-direction: column;
+    gap: .4rem;
+    margin-bottom: 2.5rem;
+    border-left: 4px solid var(--accent);
+    padding-left: 1rem;
+  }
+
+  header h1 {
+    font-family: 'Space Mono', monospace;
+    font-size: 1.4rem;
+    letter-spacing: -.02em;
+    color: #fff;
+  }
+
+  header p {
+    font-size: .85rem;
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+  }
+
+  .legend {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    font-size: .8rem;
+    font-family: 'Space Mono', monospace;
+  }
+
+  .legend-dot {
+    width: 12px; height: 12px;
+    border-radius: 2px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.5rem;
+  }
+
+  .card h2 {
+    font-family: 'Space Mono', monospace;
+    font-size: .85rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    margin-bottom: 1.2rem;
+  }
+
+  .card-full { grid-column: 1 / -1; }
+
+  canvas { width: 100% !important; }
+
+  /* tabela */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .82rem;
+    font-family: 'Space Mono', monospace;
+  }
+
+  thead tr { border-bottom: 1px solid var(--border); }
+  thead th {
+    text-align: left;
+    padding: .5rem .75rem;
+    color: var(--muted);
+    font-weight: 400;
+    font-size: .75rem;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+  }
+
+  tbody tr { border-bottom: 1px solid var(--border); }
+  tbody tr:last-child { border-bottom: none; }
+  tbody td { padding: .55rem .75rem; }
+
+  .tag {
+    display: inline-block;
+    padding: .15rem .5rem;
+    border-radius: 3px;
+    font-size: .7rem;
+    font-weight: 700;
+  }
+
+  .tag-bubble   { background: rgba(249,115,22,.15);  color: var(--bubble); }
+  .tag-select   { background: rgba(56,189,248,.15);  color: var(--select); }
+  .tag-insert   { background: rgba(167,139,250,.15); color: var(--insert); }
+
+  .best { color: #4ade80; font-weight: 700; }
+  .worst { color: #f87171; }
+
+  footer {
+    margin-top: 2.5rem;
+    font-size: .72rem;
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Tutoria 6 — Corrida dos Algoritmos</h1>
+  <p>Entidade: Produto &nbsp;|&nbsp; N = 10 &nbsp;|&nbsp; Ordenação por: codigo</p>
+</header>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:var(--bubble)"></div> Bubble Sort</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--select)"></div> Selection Sort</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--insert)"></div> Insertion Sort</div>
+</div>
+
+<div class="grid">
+
+  <div class="card">
+    <h2>Comparações por cenário</h2>
+    <canvas id="chartComp"></canvas>
+  </div>
+
+  <div class="card">
+    <h2>Trocas por cenário</h2>
+    <canvas id="chartTrocas"></canvas>
+  </div>
+
+  <div class="card card-full">
+    <h2>Visão geral — todos os dados</h2>
+    <canvas id="chartRadar"></canvas>
+  </div>
+
+  <div class="card card-full">
+    <h2>Tabela comparativa completa</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Algoritmo</th>
+          <th>Cenário</th>
+          <th>Comparações</th>
+          <th>Trocas</th>
+          <th>Nota</th>
+        </tr>
+      </thead>
+      <tbody id="tabela"></tbody>
+    </table>
+  </div>
+
+</div>
+
+<footer>Gerado automaticamente — Tutoria 6 UniSENAI ADS</footer>
+
+<script>
+/* ---------- dados embutidos ---------- */
+const dados = {
+  cenarios:  ["Aleatório", "Já Ordenado", "Ordem Inversa"],
+  bubble:    { comp: [45, 45, 45], trocas: [20, 0, 45] },
+  selection: { comp: [45, 45, 45], trocas: [8,  0,  5] },
+  insertion: { comp: [26,  9, 45], trocas: [20, 0, 45] }
+};
+
+const C = dados.cenarios;
+const alpha = (hex, a) => hex + Math.round(a * 255).toString(16).padStart(2,'0');
+
+const colors = {
+  bubble:    { solid: '#f97316', faint: 'rgba(249,115,22,.25)' },
+  selection: { solid: '#38bdf8', faint: 'rgba(56,189,248,.25)'  },
+  insertion: { solid: '#a78bfa', faint: 'rgba(167,139,250,.25)' }
+};
+
+const baseOpts = {
+  responsive: true,
+  plugins: {
+    legend: { display: false },
+    tooltip: {
+      backgroundColor: '#1e2333',
+      borderColor: '#2d3347',
+      borderWidth: 1,
+      titleColor: '#94a3b8',
+      bodyColor: '#e2e8f0',
+      titleFont: { family: 'Space Mono' },
+      bodyFont:  { family: 'Space Mono' }
+    }
+  },
+  scales: {
+    x: {
+      ticks: { color: '#64748b', font: { family: 'Space Mono', size: 11 } },
+      grid:  { color: '#1e2333' }
+    },
+    y: {
+      ticks: { color: '#64748b', font: { family: 'Space Mono', size: 11 } },
+      grid:  { color: '#1e2333' },
+      beginAtZero: true
+    }
+  }
+};
+
+/* ---- grafico comparacoes ---- */
+new Chart(document.getElementById('chartComp'), {
+  type: 'bar',
+  data: {
+    labels: C,
+    datasets: [
+      { label: 'Bubble',    data: dados.bubble.comp,    backgroundColor: colors.bubble.faint,    borderColor: colors.bubble.solid,    borderWidth: 2, borderRadius: 4 },
+      { label: 'Selection', data: dados.selection.comp, backgroundColor: colors.selection.faint, borderColor: colors.selection.solid, borderWidth: 2, borderRadius: 4 },
+      { label: 'Insertion', data: dados.insertion.comp, backgroundColor: colors.insertion.faint, borderColor: colors.insertion.solid, borderWidth: 2, borderRadius: 4 }
+    ]
+  },
+  options: { ...baseOpts }
+});
+
+/* ---- grafico trocas ---- */
+new Chart(document.getElementById('chartTrocas'), {
+  type: 'bar',
+  data: {
+    labels: C,
+    datasets: [
+      { label: 'Bubble',    data: dados.bubble.trocas,    backgroundColor: colors.bubble.faint,    borderColor: colors.bubble.solid,    borderWidth: 2, borderRadius: 4 },
+      { label: 'Selection', data: dados.selection.trocas, backgroundColor: colors.selection.faint, borderColor: colors.selection.solid, borderWidth: 2, borderRadius: 4 },
+      { label: 'Insertion', data: dados.insertion.trocas, backgroundColor: colors.insertion.faint, borderColor: colors.insertion.solid, borderWidth: 2, borderRadius: 4 }
+    ]
+  },
+  options: { ...baseOpts }
+});
+
+/* ---- radar geral ---- */
+const radarLabels = [
+  'Comp Aleatório','Trocas Aleatório',
+  'Comp Ordenado','Trocas Ordenado',
+  'Comp Inverso','Trocas Inverso'
+];
+
+new Chart(document.getElementById('chartRadar'), {
+  type: 'radar',
+  data: {
+    labels: radarLabels,
+    datasets: [
+      {
+        label: 'Bubble Sort',
+        data: [dados.bubble.comp[0], dados.bubble.trocas[0], dados.bubble.comp[1], dados.bubble.trocas[1], dados.bubble.comp[2], dados.bubble.trocas[2]],
+        backgroundColor: colors.bubble.faint, borderColor: colors.bubble.solid, borderWidth: 2, pointBackgroundColor: colors.bubble.solid
+      },
+      {
+        label: 'Selection Sort',
+        data: [dados.selection.comp[0], dados.selection.trocas[0], dados.selection.comp[1], dados.selection.trocas[1], dados.selection.comp[2], dados.selection.trocas[2]],
+        backgroundColor: colors.selection.faint, borderColor: colors.selection.solid, borderWidth: 2, pointBackgroundColor: colors.selection.solid
+      },
+      {
+        label: 'Insertion Sort',
+        data: [dados.insertion.comp[0], dados.insertion.trocas[0], dados.insertion.comp[1], dados.insertion.trocas[1], dados.insertion.comp[2], dados.insertion.trocas[2]],
+        backgroundColor: colors.insertion.faint, borderColor: colors.insertion.solid, borderWidth: 2, pointBackgroundColor: colors.insertion.solid
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    plugins: {
+      legend: {
+        labels: { color: '#94a3b8', font: { family: 'Space Mono', size: 11 } }
+      }
+    },
+    scales: {
+      r: {
+        ticks: { color: '#64748b', backdropColor: 'transparent', font: { size: 10 } },
+        grid:  { color: '#242836' },
+        pointLabels: { color: '#94a3b8', font: { family: 'Space Mono', size: 11 } }
+      }
+    }
+  }
+});
+
+/* ---- tabela ---- */
+const algos = [
+  { nome: 'Bubble Sort',    tag: 'tag-bubble',  comp: dados.bubble.comp,    trocas: dados.bubble.trocas    },
+  { nome: 'Selection Sort', tag: 'tag-select',  comp: dados.selection.comp, trocas: dados.selection.trocas },
+  { nome: 'Insertion Sort', tag: 'tag-insert',  comp: dados.insertion.comp, trocas: dados.insertion.trocas }
+];
+
+const notas = {
+  'Bubble Sort-Aleatório':     'Regular',
+  'Bubble Sort-Já Ordenado':   '<span class="worst">Ineficiente (comp. fixas)</span>',
+  'Bubble Sort-Ordem Inversa': '<span class="worst">Pior caso</span>',
+  'Selection Sort-Aleatório':     '<span class="best">Menos trocas</span>',
+  'Selection Sort-Já Ordenado':   'Regular',
+  'Selection Sort-Ordem Inversa': '<span class="best">Menos trocas</span>',
+  'Insertion Sort-Aleatório':     'Regular',
+  'Insertion Sort-Já Ordenado':   '<span class="best">Melhor caso (9 comp.)</span>',
+  'Insertion Sort-Ordem Inversa': '<span class="worst">Pior caso</span>'
+};
+
+const tbody = document.getElementById('tabela');
+algos.forEach(a => {
+  C.forEach((c, i) => {
+    const tr = document.createElement('tr');
+    const chave = `${a.nome}-${c}`;
+    tr.innerHTML = `
+      <td><span class="tag ${a.tag}">${a.nome}</span></td>
+      <td>${c}</td>
+      <td>${a.comp[i]}</td>
+      <td>${a.trocas[i]}</td>
+      <td>${notas[chave] || '—'}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+});
+</script>
+</body>
+</html>

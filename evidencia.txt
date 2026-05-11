@@ -1,0 +1,110 @@
+TUTORIA 6 - CORRIDA DOS ALGORITMOS
+Entidade: Produto | N = 10 | Ordenacao por: codigo
+
+========================================
+CENARIO: Aleatorio
+========================================
+
+Vetor ANTES da ordenacao:
+  [07] Whey Protein 1kg     R$ 129.90
+  [06] Creatina 300g        R$ 89.90
+  [05] BCAA 200cp           R$ 59.90
+  [01] Pre-Treino 300g      R$ 99.90
+  [03] Vitamina C 1g        R$ 29.90
+  [09] Colageno 300g        R$ 49.90
+  [02] Omega-3 60cp         R$ 39.90
+  [04] Glutamina 500g       R$ 69.90
+  [10] Magnesio 90cp        R$ 34.90
+  [08] ZMA 90cp             R$ 44.90
+
+Vetor DEPOIS da ordenacao (Insertion Sort como referencia):
+  [01] Pre-Treino 300g      R$ 99.90
+  [02] Omega-3 60cp         R$ 39.90
+  [03] Vitamina C 1g        R$ 29.90
+  [04] Glutamina 500g       R$ 69.90
+  [05] BCAA 200cp           R$ 59.90
+  [06] Creatina 300g        R$ 89.90
+  [07] Whey Protein 1kg     R$ 129.90
+  [08] ZMA 90cp             R$ 44.90
+  [09] Colageno 300g        R$ 49.90
+  [10] Magnesio 90cp        R$ 34.90
+
++---------------------+-------------+--------+
+| Algoritmo           | Comparacoes | Trocas |
++---------------------+-------------+--------+
+| Bubble Sort         |          45 |     20 |
+| Selection Sort      |          45 |      8 |
+| Insertion Sort      |          26 |     20 |
++---------------------+-------------+--------+
+
+========================================
+CENARIO: Ja Ordenado
+========================================
+
+Vetor ANTES da ordenacao:
+  [01] Pre-Treino 300g      R$ 99.90
+  [02] Omega-3 60cp         R$ 39.90
+  [03] Vitamina C 1g        R$ 29.90
+  [04] Glutamina 500g       R$ 69.90
+  [05] BCAA 200cp           R$ 59.90
+  [06] Creatina 300g        R$ 89.90
+  [07] Whey Protein 1kg     R$ 129.90
+  [08] ZMA 90cp             R$ 44.90
+  [09] Colageno 300g        R$ 49.90
+  [10] Magnesio 90cp        R$ 34.90
+
+Vetor DEPOIS da ordenacao (Insertion Sort como referencia):
+  [01] Pre-Treino 300g      R$ 99.90
+  [02] Omega-3 60cp         R$ 39.90
+  [03] Vitamina C 1g        R$ 29.90
+  [04] Glutamina 500g       R$ 69.90
+  [05] BCAA 200cp           R$ 59.90
+  [06] Creatina 300g        R$ 89.90
+  [07] Whey Protein 1kg     R$ 129.90
+  [08] ZMA 90cp             R$ 44.90
+  [09] Colageno 300g        R$ 49.90
+  [10] Magnesio 90cp        R$ 34.90
+
++---------------------+-------------+--------+
+| Algoritmo           | Comparacoes | Trocas |
++---------------------+-------------+--------+
+| Bubble Sort         |          45 |      0 |
+| Selection Sort      |          45 |      0 |
+| Insertion Sort      |           9 |      0 |
++---------------------+-------------+--------+
+
+========================================
+CENARIO: Ordem Inversa
+========================================
+
+Vetor ANTES da ordenacao:
+  [10] Magnesio 90cp        R$ 34.90
+  [09] Colageno 300g        R$ 49.90
+  [08] ZMA 90cp             R$ 44.90
+  [07] Whey Protein 1kg     R$ 129.90
+  [06] Creatina 300g        R$ 89.90
+  [05] BCAA 200cp           R$ 59.90
+  [04] Glutamina 500g       R$ 69.90
+  [03] Vitamina C 1g        R$ 29.90
+  [02] Omega-3 60cp         R$ 39.90
+  [01] Pre-Treino 300g      R$ 99.90
+
+Vetor DEPOIS da ordenacao (Insertion Sort como referencia):
+  [01] Pre-Treino 300g      R$ 99.90
+  [02] Omega-3 60cp         R$ 39.90
+  [03] Vitamina C 1g        R$ 29.90
+  [04] Glutamina 500g       R$ 69.90
+  [05] BCAA 200cp           R$ 59.90
+  [06] Creatina 300g        R$ 89.90
+  [07] Whey Protein 1kg     R$ 129.90
+  [08] ZMA 90cp             R$ 44.90
+  [09] Colageno 300g        R$ 49.90
+  [10] Magnesio 90cp        R$ 34.90
+
++---------------------+-------------+--------+
+| Algoritmo           | Comparacoes | Trocas |
++---------------------+-------------+--------+
+| Bubble Sort         |          45 |     45 |
+| Selection Sort      |          45 |      5 |
+| Insertion Sort      |          45 |     45 |
++---------------------+-------------+--------+
